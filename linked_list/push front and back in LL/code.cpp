@@ -49,6 +49,19 @@ public:
         }
         cout << "NULL\n";
     }
+    void insert(int val,int pos){
+        Node *newNode=new Node(val);
+        Node *temp=head;
+        for(int i=0;i<pos-1;i++){
+            if(temp==NULL){
+                cout<<"Invalid position";
+                return;
+            }
+           temp=temp->next;
+        }
+        newNode->next=temp->next;
+        temp->next=newNode;
+    }
 };
 
 int main() {
