@@ -10,9 +10,9 @@ class Node{
     }
 };
 class List{
+public:
   Node *head;
   Node *tail;
-  public:
   List(){
     head=NULL;
     tail=NULL;
@@ -31,6 +31,7 @@ bool isCycle(Node *head){
     return false;
 }
 int main(){
-    List ll();
+    List ll;
+    ll.tail->next=ll.head;
     return 0;
 }
