@@ -1,24 +1,9 @@
 #include<iostream>
+#include<list>
 using namespace std;
-class Node{
-    int data;
-    Node *next;
-    public:
-    Node(int val){
-        data=val;
-        next=NULL;
-    }
-};
-class List{
-  Node *head;
-  Node *tail;
-  public:
-  List(){
-    head=NULL;
-    tail=NULL;
-  }
-};
 int main(){
-    List ll();
-    return 0;
+  list<int> ll;
+  ll.push_back(3);
+  ll.push_front(2);
+  return 0;
 }
