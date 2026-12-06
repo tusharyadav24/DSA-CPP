@@ -26,6 +26,15 @@ class DoublyLL{
         head->prev=newNode;
         newNode=head;
     }
+    void pop_front(){
+        Node* temp=head;
+        head=head->next;
+        if(head!=NULL){
+            head->prev=NULL;
+        }
+        temp->next=NULL;
+        delete temp;
+    }
 };
 int main(){
     DoublyLL ll;
