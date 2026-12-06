@@ -1,10 +1,11 @@
 #include<iostream>
 #include<vector>
 using namespace std;
+template<class T>
 class Stack{
- vector<int> vec;
+ vector<T> vec;
  public:
- void push(int val){
+ void push(T val){
     vec.push_back(val);
  }
  void pop(){
@@ -14,11 +15,11 @@ class Stack{
     }
     vec.pop_back();
  }
- int top(){
-    if(isEmpty()){
-        cout<<"stack is empty";
-        return -1;
-    }
+ T top(){
+    // if(isEmpty()){
+    //     cout<<"stack is empty";
+    //     return -1;
+    // }
     int lastIdx=vec.size()-1;
     return vec[lastIdx];
  }
@@ -27,7 +28,7 @@ class Stack{
  }
 };
 int main(){
-    Stack s;
+    Stack<int> s;
     while(!s.isEmpty()){
         cout<<s.top()<<" ";
         s.pop();
