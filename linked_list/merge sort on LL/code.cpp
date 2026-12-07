@@ -72,7 +72,7 @@ Node* mergeSort(Node* head){
     Node* rightHead=splitAtMid(head);
     Node* left=mergeSort(head);//left head;
     Node* right=mergeSort(rightHead);//right head
-    return (head,rightHead);
+    return merge(left,right);
 }
 int main(){
     List ll;
