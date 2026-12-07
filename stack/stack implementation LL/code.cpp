@@ -3,8 +3,8 @@
 using namespace std;
 template<class T>
 class Stack{
+public:
   list<T> ll;
-  public:
   void push(T val){
     ll.push_front(val);
   }
@@ -14,7 +14,7 @@ class Stack{
   T top(){
     return ll.front();
   }
-  boll isEmpty(){
+  bool isEmpty(){
     return ll.size()==0;
   }
 };
