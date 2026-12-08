@@ -18,6 +18,7 @@ void stockSpanProblem(vector<int> stock,vector<int>span){
             int prevHigh=s.top();
             span[i]=i-prevHigh;
         }
+        s.push(i);
     }
 }
 int main(){
