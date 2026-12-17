@@ -26,4 +26,4 @@ g++ filename.cpp -o output
 
 💻 Consistent daily practice for upcoming SDE placement opportunities.
 
-⭐ Feel free to explore the code or drop a star if you find it helpful!
+⭐ Feel free to explore the code or drop a star if you find it helpful! 
