@@ -29,7 +29,13 @@ int transform(Node* root){
     int leftOld=transform(root->left);
     int rightOld=transform(root->right);
     int currOld=root->data;
-    root->data=leftOld+rightOld+root->left->data+root->right->data;
+    root->data=leftOld+rightOld;
+    if(root->left!=NULL){
+        root->data+=root->left->data;
+    }
+    if(root->right!=NULL){
+        root->data+=root->right->data;
+    }
     return currOld;
 }
 int main(){
