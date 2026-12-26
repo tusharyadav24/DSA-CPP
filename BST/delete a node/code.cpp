@@ -61,6 +61,7 @@ Node* delNode(Node* root,int val){
         root->right=delNode(root->right,IS->data);
         return root;
     }
+    return root;
 }
 Node* getInorderSuccessor(Node* root){
     while(root->left!=NULL){
