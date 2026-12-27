@@ -50,8 +50,8 @@ bool helper(Node* root,Node* min,Node* max){
     return false;
    }
   return
-   helper(root->left,min,root->left)&&
-   helper(root->right,root->right,max);
+   helper(root->left,min,root)&& 
+   helper(root->right,root,max);
 }
 bool validate(Node* root){
   return helper(root,NULL,NULL);
