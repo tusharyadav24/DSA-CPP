@@ -19,8 +19,28 @@ class Heap{
         parIdx=(x-1)/2;
        }
     }
+    void heapify(int i){// i is parent index;
+      if(i>=vec.size()-1){
+         return;
+      }
+       int l=2*i+1;
+       int r=2*i+2;
+       int maxIdx=i;
+       if(l<vec.size()&& vec[i]>vec[maxIdx]){
+         maxIdx=l;
+       }
+       if(r<vec.size()&& vec[r]>vec[maxIdx]){
+         maxIdx=r;
+       }
+       swap(vec[i],vec[maxIdx]);
+       if(maxIdx!=i){ //swapping with child node
+         heapify(maxIdx);
+       }
+    }
     void pop(){
-
+       swap(vec[0],vec[vec.size()-1]);
+       vec.pop_back();
+       heapify(0);
     }
     int top(){
        return vec[0];
@@ -34,6 +54,7 @@ int main(){
     heap.push(60);
     heap.push(10);
     heap.push(100);
-    
+    cout<<heap.top();
+    heap.pop();
     return 0;
 }
