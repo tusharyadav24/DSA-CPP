@@ -26,7 +26,7 @@ class Heap{
        int l=2*i+1;
        int r=2*i+2;
        int maxIdx=i;
-       if(l<vec.size()&& vec[i]>vec[maxIdx]){
+       if(l<vec.size()&& vec[l]>vec[maxIdx]){
          maxIdx=l;
        }
        if(r<vec.size()&& vec[r]>vec[maxIdx]){
