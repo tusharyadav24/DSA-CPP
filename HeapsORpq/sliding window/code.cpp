@@ -13,7 +13,7 @@ void slidingWindowMax(vector<int> arr,int k){
         pq.pop();
     }
     pq.push(make_pair(arr[i],i));
-    cout<<pq.top().second;
+    cout<<pq.top().first;
    }
 }
 int main(){
