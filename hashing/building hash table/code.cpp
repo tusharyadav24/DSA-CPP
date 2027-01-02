@@ -27,12 +27,13 @@ class hashTable{
         for(int i=0;i<key.size();i++){
             idx=idx+(key[i]*key[i])%totalSize;
         }
-        return idx;
+        return idx%totalSize;
     }
     void rehash(){
         Node** oldTable=table;
         int oldSize=totalSize;
         totalSize=2*totalSize;
+        currSize=0;
         table=new Node*[totalSize];
         for(int i=0;i<totalSize;i++){
             table[i]=NULL;
@@ -60,9 +61,8 @@ class hashTable{
     void insert(string key,int val){
        int idx=hashFunction(key);
        Node* newNode=new Node(key,val);
-       Node* head=table[idx];
-       newNode->next=head;
-       head=newNode;
+       newNode->next=table[idx];
+       table[idx]=newNode;
        currSize++;
        double lambda=currSize/double(totalSize);
        if(lambda>1){
@@ -92,10 +92,40 @@ class hashTable{
         return -1;
     }
     void remove(string key){
-
+      int idx=hashFunction(key);
+      Node* temp=table[idx];
+      Node* prev=temp;
+      while(temp!=NULL){
+        if(temp->key==key){
+           if(prev==temp){
+              table[idx]=temp->next;
+           }else{
+              prev->next=temp->next;
+           }
+           break;
+        }
+        prev=temp;
+        temp=temp->next;
+      }
+    }
+    void print(){
+        for(int i=0;i<totalSize;i++){
+            cout<<"idx"<<i<<"->";
+            Node* temp=table[i];
+            while(temp!=NULL){
+                cout<<"("<<temp->key<<","<<temp->val<<")->";
+                temp=temp->next;
+            }
+        }
     }
 };
 int main(){
     hashTable ht(6);
-
+    ht.insert("india",150);
+    ht.insert("china",50);
+    ht.insert("US",10);
+    ht.insert("Nepal",20);
+    ht.print();
+    ht.remove("china");
+    ht.print();
 }
