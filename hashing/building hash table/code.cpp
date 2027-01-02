@@ -50,7 +50,7 @@ class hashTable{
         }
         delete [] oldTable;
     }
-    hashTable(int size){
+       hashTable(int size){
         totalSize=size;
         currSize=0;
         table=new Node*[totalSize];
